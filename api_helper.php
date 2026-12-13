@@ -1,8 +1,10 @@
 <?php
 require_once __DIR__ . '/config.php';
 header('Content-Type: application/json; charset=utf-8');
-// ALL API actions require authentication
-if (!isLoggedIn()) {
+// Public read-only actions used by register.php before login
+$publicActions = ['mosques', 'programs'];
+$requestedAction = $_GET['action'] ?? '';
+if (in_array($requestedAction, $publicActions, true) === false && isLoggedIn() === false) {
     http_response_code(401);
     echo json_encode(['error' => 'Unauthorized']);
     exit;

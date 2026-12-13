@@ -25,3 +25,4 @@ __MACOSX/
 
 # PHP cache
 /opcache/
+.backups-ai/
