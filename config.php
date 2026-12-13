@@ -139,6 +139,10 @@ function generateCsrf(): string {
     return $_SESSION['csrf_token'];
 }
 function verifyCsrf(): void {
+    if (empty($_POST) && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+        http_response_code(413);
+        die('<div style="font-family:sans-serif;max-width:520px;margin:60px auto;padding:24px;border-radius:12px;background:#fdecea;color:#8a1c1c"><h3>File too large / الملف كبير جداً</h3><p>Maximum upload size is 20 MB. Please go back and choose a smaller image.</p><p dir="rtl">الحد الأقصى 20 ميغابايت. ارجع واختر صورة أصغر.</p><a href="javascript:history.back()">Back / رجوع</a></div>');
+    }
     $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
         http_response_code(403);

@@ -16,8 +16,8 @@ RUN a2enmod rewrite headers expires deflate php8.2 auth_basic authn_file authn_c
 RUN htpasswd -bc /etc/apache2/.htpasswd admin 'QuranHub2026!'
 
 # PHP configuration
-RUN echo "upload_max_filesize = 6M\n\
-post_max_size = 8M\n\
+RUN echo "upload_max_filesize = 20M\n\
+post_max_size = 25M\n\
 max_execution_time = 30\n\
 memory_limit = 256M\n\
 default_charset = UTF-8\n\
