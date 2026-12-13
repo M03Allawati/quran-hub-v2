@@ -174,8 +174,8 @@ include '../includes/header.php';
                 style="font-size:10px;background:var(--green-pale);color:var(--green-dark);border:1px solid var(--green-light);border-radius:6px;padding:2px 7px;cursor:pointer;font-weight:600">
                 ✏️ <?=$isRtl?'تغيير':'Change'?>
               </button>
-              <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'إزالة مدير المسجد؟':'Remove mosque admin?'?>
-        <?= csrfField() ?>')">
+              <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'إزالة مدير المسجد؟':'Remove mosque admin?'?>')">
+        <?= csrfField() ?>
                 <input type="hidden" name="action" value="assign_admin">
                 <input type="hidden" name="mosque_id" value="<?=$m['id']?>">
                 <input type="hidden" name="admin_user_id" value="">

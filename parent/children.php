@@ -165,8 +165,8 @@ include '../includes/header.php';
       <?php endforeach;?>
     </div>
     <!-- Delete button -->
-    <form method="POST" onsubmit="return confirm('<?=$isRtl?'حذف هذا الطفل نهائياً؟':'Delete this child permanently?'?>
-        <?= csrfField() ?>')">
+    <form method="POST" onsubmit="return confirm('<?=$isRtl?'حذف هذا الطفل نهائياً؟':'Delete this child permanently?'?>')">
+        <?= csrfField() ?>
       <input type="hidden" name="action" value="delete_child"><input type="hidden" name="child_id" value="<?=$child['id']?>">
       <button type="submit" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:600">🗑 <?=$isRtl?'حذف':'Delete'?></button>
     </form>

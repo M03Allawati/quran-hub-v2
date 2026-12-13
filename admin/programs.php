@@ -140,8 +140,8 @@ include '../includes/header.php';
         </td>
         <td style="padding:11px 14px;text-align:center;font-weight:700;color:var(--green-main)"><?=$p['enrolled']?>/<?=$p['max_students']?></td>
         <td style="padding:11px 14px;text-align:center">
-          <form method="POST" onsubmit="return confirm('<?=$isRtl?'حذف هذا البرنامج نهائياً؟':'Delete this program permanently?'?>
-        <?= csrfField() ?>')">
+          <form method="POST" onsubmit="return confirm('<?=$isRtl?'حذف هذا البرنامج نهائياً؟':'Delete this program permanently?'?>')">
+        <?= csrfField() ?>
             <input type="hidden" name="action" value="delete_slot"><input type="hidden" name="program_id" value="<?=$p['id']?>">
             <button type="submit" style="background:var(--danger);color:#fff;border:none;border-radius:99px;padding:.3rem .75rem;font-size:11px;font-weight:600;cursor:pointer">🗑 <?=$isRtl?'حذف':'Delete'?></button>
           </form>

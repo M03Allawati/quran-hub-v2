@@ -99,8 +99,8 @@ include '../includes/header.php';
         <td style="padding:11px 14px;text-align:center">
           <div style="display:flex;gap:4px;justify-content:center">
             <a href="/teacher/student_profile.php?id=<?=$s['id']?>" style="background:#4C1D95;color:#fff;border-radius:99px;padding:.3rem .75rem;font-size:11px;font-weight:600;text-decoration:none">👤</a>
-            <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'⚠️ حذف الطالب وجميع بياناته؟':'⚠️ Delete student and ALL data?'?>
-        <?= csrfField() ?>')">
+            <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'⚠️ حذف الطالب وجميع بياناته؟':'⚠️ Delete student and ALL data?'?>')">
+        <?= csrfField() ?>
               <input type="hidden" name="action" value="delete">
               <input type="hidden" name="id" value="<?=$s['id']?>">
               <button type="submit" style="background:#FEE2E2;color:#DC2626;border:1px solid #DC2626;border-radius:99px;padding:.3rem .75rem;font-size:11px;font-weight:600;cursor:pointer">🗑</button>

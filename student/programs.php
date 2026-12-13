@@ -126,8 +126,8 @@ include '/var/www/html/includes/header.php';
         <span>👥 <?= $p['enrolled'] ?>/<?= $p['max_students'] ?></span>
       </div>
     </div>
-    <form method="POST" onsubmit="return confirm('<?= $isRtl?'الانسحاب من البرنامج؟':'Drop this program?' ?>
-        <?= csrfField() ?>')">
+    <form method="POST" onsubmit="return confirm('<?= $isRtl?'الانسحاب من البرنامج؟':'Drop this program?' ?>')">
+        <?= csrfField() ?>
       <input type="hidden" name="action" value="drop">
       <input type="hidden" name="program_id" value="<?=$p['program_id']?>">
       <button type="submit" class="btn btn-secondary btn-sm" style="color:var(--danger);font-size:12px">

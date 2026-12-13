@@ -66,8 +66,8 @@ include '../includes/header.php';
         <td style="font-size:.82rem"><?= h(str_replace(',', ', ', $c['schedule_day'])) ?><br><span style="color:var(--green-main)"><?= substr($c['time_start'],0,5) ?>–<?= substr($c['time_end'],0,5) ?></span></td>
         <td><span class="badge badge-blue"><?= $c['enrolled'] ?>/<?= $c['max_students'] ?></span></td>
         <td>
-          <form method="POST" onsubmit="return confirm('<?= $isRtl ? 'هل أنت متأكد؟' : 'Are you sure?' ?>
-        <?= csrfField() ?>')">
+          <form method="POST" onsubmit="return confirm('<?= $isRtl ? 'هل أنت متأكد؟' : 'Are you sure?' ?>')">
+        <?= csrfField() ?>
             <input type="hidden" name="action" value="delete">
             <input type="hidden" name="id" value="<?= $c['id'] ?>">
             <button type="submit" class="btn btn-danger btn-sm">🗑</button>

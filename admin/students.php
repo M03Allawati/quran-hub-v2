@@ -109,8 +109,8 @@ include '../includes/header.php';
               <input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="<?=$s['id']?>">
               <button type="submit" class="btn btn-secondary btn-sm" style="font-size:11px"><?=$s['is_active']?($isRtl?'تعطيل':'Disable'):($isRtl?'تفعيل':'Enable')?></button>
             </form>
-            <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'⚠️ حذف الطالب وجميع بياناته نهائياً؟':'⚠️ Delete student and ALL their data permanently?'?>
-        <?= csrfField() ?>')">
+            <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'⚠️ حذف الطالب وجميع بياناته نهائياً؟':'⚠️ Delete student and ALL their data permanently?'?>')">
+        <?= csrfField() ?>
               <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?=$s['id']?>">
               <button type="submit" style="background:var(--danger);color:#fff;border:none;border-radius:99px;padding:.3rem .75rem;font-size:11px;font-weight:600;cursor:pointer">🗑 <?=$isRtl?'حذف':'Del'?></button>
             </form>

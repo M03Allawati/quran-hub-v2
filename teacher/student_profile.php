@@ -152,8 +152,8 @@ include '../includes/header.php';
         ✅ <?=$isRtl?'تسجيل الحضور':'Mark Attendance'?>
       </a>
       <?php endif;?>
-      <form method="POST" onsubmit="return confirm('<?=$isRtl?'⚠️ سيتم تعطيل الطالب وإلغاء تسجيله. بياناته ستبقى محفوظة. هل أنت متأكد؟':'⚠️ Student will be deactivated. All records preserved. Confirm?'?>
-        <?= csrfField() ?>')">
+      <form method="POST" onsubmit="return confirm('<?=$isRtl?'⚠️ سيتم تعطيل الطالب وإلغاء تسجيله. بياناته ستبقى محفوظة. هل أنت متأكد؟':'⚠️ Student will be deactivated. All records preserved. Confirm?'?>')">
+        <?= csrfField() ?>
         <input type="hidden" name="action" value="delete">
         <input type="hidden" name="id" value="<?=$studentId?>">
         <button type="submit" style="background:rgba(220,38,38,.25);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">

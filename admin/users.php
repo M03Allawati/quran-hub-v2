@@ -132,8 +132,8 @@ include '../includes/header.php';
             </form>
             <!-- Delete (not self) -->
             <?php if($u['id']!==$_SESSION['user_id']&&$u['role']!=='admin'):?>
-            <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'حذف هذا المستخدم؟':'Delete this user?'?>
-        <?= csrfField() ?>')">
+            <form method="POST" style="display:inline" onsubmit="return confirm('<?=$isRtl?'حذف هذا المستخدم؟':'Delete this user?'?>')">
+        <?= csrfField() ?>
               <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?=$u['id']?>">
               <button type="submit" style="background:var(--danger);color:#fff;border:none;border-radius:99px;padding:.3rem .75rem;font-size:11px;font-weight:600;cursor:pointer">🗑 <?=$isRtl?'حذف':'Del'?></button>
             </form>

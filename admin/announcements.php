@@ -162,8 +162,8 @@ include '../includes/header.php';
         <?= csrfField() ?><input type="hidden" name="action" value="toggle_pin"><input type="hidden" name="ann_id" value="<?= $ann['id'] ?>">
             <button type="submit" style="padding:5px 10px;border-radius:8px;border:1px solid var(--gray-100);background:#fff;cursor:pointer;font-size:13px" title="<?= $isRtl?'تثبيت':'Pin' ?>">📌</button>
           </form>
-          <form method="POST" onsubmit="return confirm('<?= $isRtl?'حذف هذا الإعلان؟':'Delete this announcement?' ?>
-        <?= csrfField() ?>')">
+          <form method="POST" onsubmit="return confirm('<?= $isRtl?'حذف هذا الإعلان؟':'Delete this announcement?' ?>')">
+        <?= csrfField() ?>
             <input type="hidden" name="action" value="delete"><input type="hidden" name="ann_id" value="<?= $ann['id'] ?>">
             <button type="submit" style="padding:5px 10px;border-radius:8px;border:1px solid var(--danger);background:#fff;cursor:pointer;font-size:13px;color:var(--danger)">🗑</button>
           </form>
